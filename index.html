@@ -103,16 +103,20 @@ nav {
 .rdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
 /* ── PENTAD GRID ── */
-.pentad { max-width: 1020px; margin: 0 auto; padding: 4rem 2rem; }
+.pentad { max-width: 960px; margin: 0 auto; padding: 4rem 2rem; }
 .pentad-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
   gap: 1px;
   background: var(--rule);
   border: 1px solid var(--rule);
   border-radius: 12px;
   overflow: hidden;
 }
+/* bottom row: 2 cards centred across 3 columns */
+.cmd-card:nth-child(4) { grid-column: 1 / 2; }
+.cmd-card:nth-child(5) { grid-column: 2 / 3; }
 .cmd-card {
   background: var(--card);
   padding: 2rem 1.4rem 1.8rem;
@@ -218,17 +222,20 @@ footer { border-top: 0.5px solid var(--rule); padding: 2.5rem 2rem; }
 .footer-mark span { color: var(--ink2); }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 900px) {
-  .pentad-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 700px) {
+  .pentad-grid { grid-template-columns: 1fr 1fr; }
+  .cmd-card:nth-child(4),
+  .cmd-card:nth-child(5) { grid-column: auto; }
 }
 @media (max-width: 600px) {
-  .pentad-grid { grid-template-columns: 1fr 1fr; }
   nav { padding: 0 1rem; }
   .pentad, .compose { padding-left: 1rem; padding-right: 1rem; }
   .hero { padding: 4rem 1rem 2.5rem; }
 }
 @media (max-width: 400px) {
   .pentad-grid { grid-template-columns: 1fr; }
+  .cmd-card:nth-child(4),
+  .cmd-card:nth-child(5) { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .logo-wrap img { animation: none; } }
 </style>
